@@ -1,30 +1,92 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:convert';
+import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:prosperi/advisory/comparison.dart';
 import 'package:prosperi/main.dart';
 
+class _FixtureBundle extends CachingAssetBundle {
+  _FixtureBundle(this.body);
+
+  final String body;
+
+  @override
+  Future<ByteData> load(String key) async {
+    if (key != AdvisoryComparison.assetPath) {
+      throw StateError('Unexpected asset: $key');
+    }
+    return ByteData.sublistView(Uint8List.fromList(utf8.encode(body)));
+  }
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  final fixture = File(AdvisoryComparison.assetPath).readAsStringSync();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('reads the shared fixture and displays integer ZAR correctly', () {
+    final comparison = AdvisoryComparison.decode(fixture);
+    expect(comparison.contributionDisplay, 'R1,000.00');
+    expect(
+      comparison.options.map((option) => option.id),
+      orderedEquals(AdvisoryComparison.optionIds),
+    );
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('rejects an unknown version and non-integer contributions', () {
+    expect(
+      () => AdvisoryComparison.decode(fixture.replaceFirst('1.0.0', '2.0.0')),
+      throwsFormatException,
+    );
+    for (final input in ['-100', '1.25', '9007199254740992']) {
+      expect(
+        () => AdvisoryComparison.decode(fixture.replaceFirst('100000', input)),
+        throwsFormatException,
+      );
+    }
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('rejects duplicate options', () {
+    expect(
+      () => AdvisoryComparison.decode(
+        fixture.replaceFirst('ordinary_savings', 'retirement_annuity'),
+      ),
+      throwsFormatException,
+    );
+  });
+
+  testWidgets('shows the same comparison and no personalized advice', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _FixtureBundle(fixture),
+        child: const ProsperiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Compare savings options'), findsOneWidget);
+    expect(find.text('Example contribution: R1,000.00'), findsOneWidget);
+    expect(find.textContaining('Not financial or tax advice'), findsOneWidget);
+    expect(find.text('Retirement annuity'), findsOneWidget);
+    expect(find.text('Tax-free investment'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Ordinary savings'), 180);
+    expect(find.text('Ordinary savings'), findsOneWidget);
+  });
+
+  testWidgets('malformed response fails closed', (tester) async {
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _FixtureBundle('{}'),
+        child: const ProsperiApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('The comparison is unavailable right now.'),
+      findsOneWidget,
+    );
+    expect(find.text('Retirement annuity'), findsNothing);
   });
 }

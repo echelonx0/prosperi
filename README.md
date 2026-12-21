@@ -1,16 +1,19 @@
-# prosperi
+# Prosperi Flutter
 
-A new Flutter project.
+Illustrative savings comparison. No live tax rates, investment recommendations,
+accounts, custody, wallet, or production API calls.
 
-## Getting Started
+Use the Flutter version in `.flutter-version`. From the repository root:
 
-This project is a starting point for a Flutter application.
+```sh
+flutter pub get --enforce-lockfile
+flutter analyze
+flutter test
+flutter run -d chrome
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`assets/advisory-comparison-v1.json` is the example response shared with
+the web client. Copy the agreed fixture unchanged when the contract changes.
+Both clients should reject unsupported versions rather than silently
+reinterpret the response. All amounts are in cents (ZAR); no calculations are
+performed here beyond displaying the contribution.

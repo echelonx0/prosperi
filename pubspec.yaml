@@ -1,92 +1,19 @@
 name: prosperi
-description: "ProsperiToken Voucher System - Blockchain-powered digital vouchers for merchants and customers"
+description: 'Prosperi: an illustrative comparison of savings options.'
 publish_to: 'none'
-
 version: 1.0.0+1
-
 environment:
-  sdk: ^3.8.1
-
+  sdk: ^3.14.3
+  flutter: '>=3.50.3 <3.51.0'
 dependencies:
   flutter:
     sdk: flutter
-    
-  # UI Components
-  cupertino_icons: ^1.0.8
-  
-  # State Management
-  flutter_riverpod: ^2.3.6
-  
-  # Functional Programming & Error Handling
-  dartz: ^0.10.1
-  freezed_annotation: ^2.2.0
-  
-  # Data Serialization
-  json_annotation: ^4.8.1
-  
-  # Utilities
-  intl: ^0.18.1           # Date/number formatting
-  
-  # Networking
-  dio: ^5.3.2             # HTTP client
-  http: ^0.13.5           # Required by web3dart
-  
-  # Blockchain & Web3
-  web3dart: ^2.6.1        # Ethereum/Lisk blockchain interaction
-  
-  # Secure Storage
-  flutter_secure_storage: ^9.0.0
-  
-  # QR Code
-  qr_flutter: ^4.1.0      # Generate QR codes
-  mobile_scanner: ^3.5.2  # Scan QR codes
-  
-  # Sharing
-  share_plus: ^7.2.1
-  
-  # Device Features
-  sensors_plus: ^4.0.2    # For shake detection
-  
-  # UI Enhancements
-  shimmer: ^3.0.0         # Loading animations
-  lottie: ^2.7.0          # Advanced animations
-  
-  # Permissions
-  permission_handler: ^11.0.1
-
+  material_ui: ^1.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
-  
-  # Code Generation
-  build_runner: ^2.4.7
-  freezed: ^2.4.6
-  json_serializable: ^6.7.1
-
+  flutter_lints: ^6.0.0
 flutter:
   uses-material-design: true
-  
-  # Assets
-  # assets:
-  #   - assets/images/
-  #   - assets/icons/
-  #   - assets/animations/
-  
-  # # Fonts
-  # fonts:
-  #   - family: Inter
-  #     fonts:
-  #       - asset: assets/fonts/Inter-Regular.ttf
-  #       - asset: assets/fonts/Inter-Medium.ttf
-  #         weight: 500
-  #       - asset: assets/fonts/Inter-SemiBold.ttf
-  #         weight: 600
-  #       - asset: assets/fonts/Inter-Bold.ttf
-  #         weight: 700
-    
-  #   - family: SpaceMono
-  #     fonts:
-  #       - asset: assets/fonts/SpaceMono-Regular.ttf
-  #       - asset: assets/fonts/SpaceMono-Bold.ttf
-  #         weight: 700
+  assets:
+    - assets/advisory-comparison-v1.json

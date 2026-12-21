@@ -1,0 +1,12 @@
+{
+  "contractVersion": "1.0.0",
+  "jurisdiction": "ZA",
+  "currency": "ZAR",
+  "mode": "illustrative",
+  "contributionMinor": 100000,
+  "options": [
+    { "id": "retirement_annuity", "title": "Retirement annuity", "summary": "For long-term retirement saving. Compare when you can access the money and how withdrawals may be taxed." },
+    { "id": "tax_free_investment", "title": "Tax-free investment", "summary": "Compare contribution limits and what happens if you withdraw and contribute again." },
+    { "id": "ordinary_savings", "title": "Ordinary savings", "summary": "Compare account access, interest, fees and any tax that may apply." }
+  ]
+}
